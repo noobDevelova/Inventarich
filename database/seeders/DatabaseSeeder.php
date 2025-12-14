@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +17,52 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        // Create Super Admin
+        User::create([
+            'name' => 'Super Admin',
+            'email' => 'superadmin@inventarich.com',
+            'password' => Hash::make('password'),
+            'role' => 'super_admin',
         ]);
+
+        // Create a regular Admin
+        User::create([
+            'name' => 'Admin User',
+            'email' => 'admin@inventarich.com',
+            'password' => Hash::make('password'),
+            'role' => 'admin',
+        ]);
+
+        // Create sample categories
+        $categories = [
+            [
+                'name' => 'Cameras',
+                'description' => 'Digital cameras, DSLRs, mirrorless cameras, and cinema cameras',
+            ],
+            [
+                'name' => 'Lenses',
+                'description' => 'Camera lenses of various focal lengths and types',
+            ],
+            [
+                'name' => 'Lighting Equipment',
+                'description' => 'Studio lights, LED panels, softboxes, and light modifiers',
+            ],
+            [
+                'name' => 'Audio Equipment',
+                'description' => 'Microphones, recorders, and audio accessories',
+            ],
+            [
+                'name' => 'Accessories',
+                'description' => 'Tripods, gimbals, batteries, memory cards, and other accessories',
+            ],
+            [
+                'name' => 'Grip Equipment',
+                'description' => 'C-stands, boom poles, sandbags, and rigging equipment',
+            ],
+        ];
+
+        foreach ($categories as $category) {
+            Category::create($category);
+        }
     }
 }
